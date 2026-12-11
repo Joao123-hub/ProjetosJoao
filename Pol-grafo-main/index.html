@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Teste do Polígrafo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">🕵️</div>
+    <h1>Sistema de Teste do Polígrafo</h1>
+    <p>Investigador consultor: Patrick Jane</p>
+  </header>
+
+  <main>
+    <h2>Interrogatório</h2>
+    <p>Responda todas as perguntas com sinceridade.</p>
+
+      <div class="pergunta">
+        <p>1. Você estava no local do crime na noite da ocorrência?</p>
+        <input type="radio" name="pergunta1" value="sim" id="p1sim">
+        <label for="p1sim">Sim</label>
+        <input type="radio" name="pergunta1" value="nao" id="p1nao">
+        <label for="p1nao">Não</label>
+      </div>
+
+      <div class="pergunta">
+        <p>2. Você conhece a vítima pessoalmente?</p>
+        <input type="radio" name="pergunta2" value="sim" id="p2sim">
+        <label for="p2sim">Sim</label>
+        <input type="radio" name="pergunta2" value="nao" id="p2nao">
+        <label for="p2nao">Não</label>
+      </div>
+
+      <div class="pergunta">
+        <p>3. Você discutiu com a vítima nos últimos 30 dias?</p>
+        <input type="radio" name="pergunta3" value="sim" id="p3sim">
+        <label for="p3sim">Sim</label>
+        <input type="radio" name="pergunta3" value="nao" id="p3nao">
+        <label for="p3nao">Não</label>
+      </div>
+
+      <div class="pergunta">
+        <p>4. Você possui algum objeto que pertencia à vítima?</p>
+        <input type="radio" name="pergunta4" value="sim" id="p4sim">
+        <label for="p4sim">Sim</label>
+        <input type="radio" name="pergunta4" value="nao" id="p4nao">
+        <label for="p4nao">Não</label>
+      </div>
+
+      <div class="pergunta">
+        <p>5. Você mentiu para a polícia durante este caso?</p>
+        <input type="radio" name="pergunta5" value="sim" id="p5sim">
+        <label for="p5sim">Sim</label>
+        <input type="radio" name="pergunta5" value="nao" id="p5nao">
+        <label for="p5nao">Não</label>
+      </div>
+
+      <div class="pergunta">
+        <p>6. Você está sem ninguém que confirme onde estava naquela noite?</p>
+        <input type="radio" name="pergunta6" value="sim" id="p6sim">
+        <label for="p6sim">Sim</label>
+        <input type="radio" name="pergunta6" value="nao" id="p6nao">
+        <label for="p6nao">Não</label>
+      </div>
+
+      <div class="pergunta">
+        <p>7. Você sabe quem cometeu o crime?</p>
+        <input type="radio" name="pergunta7" value="sim" id="p7sim">
+        <label for="p7sim">Sim</label>
+        <input type="radio" name="pergunta7" value="nao" id="p7nao">
+        <label for="p7nao">Não</label>
+      </div>
+
+      <div class="pergunta">
+        <p>8. Você teve algum ganho financeiro com o ocorrido?</p>
+        <input type="radio" name="pergunta8" value="sim" id="p8sim">
+        <label for="p8sim">Sim</label>
+        <input type="radio" name="pergunta8" value="nao" id="p8nao">
+        <label for="p8nao">Não</label>
+      </div>
+
+      <div class="pergunta">
+        <p>9. Você apagou mensagens ou fotos relacionadas ao caso?</p>
+        <input type="radio" name="pergunta9" value="sim" id="p9sim">
+        <label for="p9sim">Sim</label>
+        <input type="radio" name="pergunta9" value="nao" id="p9nao">
+        <label for="p9nao">Não</label>
+      </div>
+
+      <div class="pergunta">
+        <p>10. Você combinou uma versão dos fatos com outra pessoa?</p>
+        <input type="radio" name="pergunta10" value="sim" id="p10sim">
+        <label for="p10sim">Sim</label>
+        <input type="radio" name="pergunta10" value="nao" id="p10nao">
+        <label for="p10nao">Não</label>
+      </div>
+
+    <button onclick="finalizarTeste()">Finalizar Teste</button>
+
+    <div id="resultado">
+      <h2>Resultado</h2>
+      <p>Respostas "Sim": <span id="quantidade"></span></p>
+      <p>Classificação: <span id="classificacao"></span></p>
+      <p id="mensagem"></p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

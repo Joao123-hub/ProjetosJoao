@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja Oficial Palmeiras - Cadastro</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<div class="logo-area">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/10/Palmeiras_logo.svg"
+         alt="Escudo Palmeiras"
+         class="logo-escudo">
+
+    <div class="titulo">
+        <h1>Loja Oficial Palmeiras</h1>
+        <p>De Pequeno Aprendiz a Grande Campeão</p>
+    </div>
+</div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="sobre.html">Sobre a Empresa</a></li>
+            <li><a href="produtos.html">Produtos</a></li>
+            <li><a href="cadastro.html" class="ativo">Cadastro</a></li>
+            <li><a href="contato.html">Contato</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <section class="form-container">
+            <h2>Cadastre-se na Loja</h2>
+
+            <form id="formCadastro">
+
+                <div class="campo">
+                    <label for="nome">Nome completo:</label>
+                    <input type="text" id="nome" name="nome">
+                    <span class="mensagem-erro" id="erroNome"></span>
+                </div>
+
+                <div class="campo">
+                    <label for="email">E-mail:</label>
+                    <input type="text" id="email" name="email">
+                    <span class="mensagem-erro" id="erroEmail"></span>
+                </div>
+
+                <div class="campo">
+                    <label for="senha">Senha:</label>
+                    <input type="password" id="senha" name="senha">
+                    <span class="mensagem-erro" id="erroSenha"></span>
+                </div>
+
+                <div class="campo">
+                    <label for="confirmaSenha">Confirmar senha:</label>
+                    <input type="password" id="confirmaSenha" name="confirmaSenha">
+                    <span class="mensagem-erro" id="erroConfirmaSenha"></span>
+                </div>
+
+                <div class="campo">
+                    <label for="idade">Idade:</label>
+                    <input type="number" id="idade" name="idade">
+                    <span class="mensagem-erro" id="erroIdade"></span>
+                </div>
+
+                <div class="campo">
+                    <label for="time">Qual o seu time do coração?</label>
+                    <select id="time" name="time">
+                        <option value="">Selecione...</option>
+                        <option value="palmeiras">Palmeiras</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-verde" style="width: 100%;">Cadastrar</button>
+
+                <div id="mensagemSucesso">
+                    Cadastro realizado com sucesso! Bem-vindo à Família Palmeiras!
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Loja Oficial Palmeiras - Trabalho da Débora</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

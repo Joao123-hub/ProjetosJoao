@@ -1,0 +1,78 @@
+body {
+  background-color: #1c2b33;
+  background-image: linear-gradient(#1c2b33, #0d151a);
+  color: white;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  border-bottom: 6px dashed gold;
+  margin-bottom: 20px;
+}
+
+.logo {
+  font-size: 70px;
+}
+
+h1 {
+  color: gold;
+  margin: 5px;
+}
+
+main {
+  background-color: #e8e8e8;
+  color: #222;
+  max-width: 700px;
+  margin: auto;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.pergunta {
+  border-bottom: 1px solid #999;
+  padding: 10px 0;
+}
+
+label {
+  margin-right: 20px;
+  font-weight: bold;
+}
+
+button {
+  background-color: gold;
+  color: black;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 12px 20px;
+  border: 2px solid black;
+  border-radius: 6px;
+  margin-top: 20px;
+  width: 100%;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: orange;
+}
+
+#resultado {
+  display: none;
+  background-color: white;
+  border: 3px solid #1c2b33;
+  border-radius: 6px;
+  padding: 15px;
+  margin-top: 20px;
+}
+
+/* celular */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 22px;
+  }
+  main {
+    padding: 12px;
+  }
+}

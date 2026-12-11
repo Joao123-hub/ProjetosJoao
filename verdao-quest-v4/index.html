@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verdão Quest - Painel do Atleta</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <!-- TELA DE LOGIN -->
+    <section id="tela-login">
+        <div class="card-conteudo login-box">
+            <h1>VERDÃO QUEST</h1>
+            <p class="subtitulo">ACESSO RESTRITO AO ELENCO • TEMPORADA 2026</p>
+
+            <form id="form-login">
+                <label for="login-atleta">SELECIONE SEU PERFIL</label>
+                <select id="login-atleta" required>
+                    <option value="goleiro">Weverton (Goleiro)</option>
+                    <option value="zagueiro">Gustavo Gómez (Zagueiro)</option>
+                    <option value="meia">Raphael Veiga (Meia)</option>
+                    <option value="atacante">Estêvão (Atacante)</option>
+                </select>
+
+                <label for="login-email">E-MAIL OU REGISTRO CBF</label>
+                <input type="text" id="login-email" placeholder="Digite seu login" required>
+
+                <label for="login-senha">SENHA</label>
+                <input type="password" id="login-senha" placeholder="Digite sua senha" required>
+
+                <button type="submit" class="botao-brilhante">ENTRAR NO PAINEL</button>
+            </form>
+
+            <div class="divisor-login">OU ENTRE COM</div>
+
+            <div class="botoes-sociais">
+                <button type="button" class="botao-social" onclick="entrarRapido()">
+                    <i class="fa-brands fa-google"></i> GOOGLE
+                </button>
+                <button type="button" class="botao-social" onclick="entrarRapido()">
+                    <i class="fa-brands fa-facebook-f"></i> FACEBOOK
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAINEL PRINCIPAL -->
+    <div id="painel-principal" class="oculto">
+        <header class="topo-barra">
+            <div class="topo-info">
+                <h1>VERDÃO QUEST</h1>
+                <span class="subtitulo-topo">PAINEL DE METAS E DESEMPENHO</span>
+            </div>
+            <button id="btn-sair" class="botao-sair">TROCAR ATLETA</button>
+        </header>
+
+        <main class="layout-principal">
+            <!-- COLUNA ESQUERDA: PERFIL, ELO E INTERESSE DE CLUBES -->
+            <aside class="coluna-esquerda">
+                <div class="card-conteudo perfil-card">
+                    <div class="avatar-circulo" id="avatar-jogador">🧤</div>
+                    <h2 id="nome-atleta-exibicao">Weverton</h2>
+                    <p class="subtitulo" id="posicao-atleta-exibicao">GOLEIRO • ELENCO PROFISSIONAL</p>
+
+                    <div class="caixa-elo">
+                        <span class="elo-nome" id="elo-atual">FERRO I</span>
+                        <p>NÍVEL <strong id="nivel-atual">1</strong></p>
+                    </div>
+
+                    <div class="barra-xp-box">
+                        <div class="xp-legenda">
+                            <span>XP NÍVEL</span>
+                            <span><strong id="xp-atual">0</strong> / <span id="xp-necessario">100</span> XP</span>
+                        </div>
+                        <div class="barra-fundo">
+                            <div class="barra-preenchimento" id="barra-xp"></div>
+                        </div>
+                        <p class="xp-total-texto">Total acumulado: <strong id="xp-total-geral">0</strong> XP</p>
+                    </div>
+
+                    <div class="resumo-numeros">
+                        <div>
+                            <h3 id="cont-pendentes">0</h3>
+                            <p>Pendentes</p>
+                        </div>
+                        <div>
+                            <h3 id="cont-concluidas" class="verde-neon">0</h3>
+                            <p>Validadas</p>
+                        </div>
+                        <div>
+                            <h3 id="cont-total">0</h3>
+                            <p>Total</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OLHEIROS / CLUBES INTERESSADOS -->
+                <div class="card-conteudo clubes-card">
+                    <h3><i class="fa-solid fa-eye"></i> OLHEIROS DE OLHO</h3>
+                    <p class="texto-apoio">Clubes observando seu nível de experiência atual:</p>
+                    <div id="lista-clubes" class="lista-clubes">
+                        <!-- Gerado aleatoriamente conforme o nível -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- COLUNA CENTRAL: MISSÕES POR CAMPEONATO -->
+            <section class="coluna-central">
+                <div class="card-conteudo area-missoes">
+                    <div class="cabecalho-missoes">
+                        <div>
+                            <h2>MISSÕES DA COMISSÃO TÉCNICA</h2>
+                            <p class="subtitulo">SELECIONE A COMPETIÇÃO PARA FILTRAR</p>
+                        </div>
+                        <div class="filtros-camp">
+                            <button class="btn-filtro ativo" data-camp="todos">TODAS</button>
+                            <button class="btn-filtro" data-camp="brasileirao">BRASILEIRÃO</button>
+                            <button class="btn-filtro" data-camp="libertadores">LIBERTADORES</button>
+                            <button class="btn-filtro" data-camp="copadobrasil">COPA DO BRASIL</button>
+                        </div>
+                    </div>
+
+                    <div id="lista-missoes" class="grid-missoes">
+                        <!-- Cards de missões -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUNA DIREITA DISCRETA: PUNIÇÕES -->
+            <aside class="coluna-direita">
+                <div class="card-discreto">
+                    <h3>CÓDIGO DISCIPLINAR</h3>
+                    <p class="texto-discreto">Infrações registradas descontam XP automaticamente:</p>
+
+                    <table class="tabela-punicoes">
+                        <tr>
+                            <td>Cartão Amarelo</td>
+                            <td class="negativo">-30 XP</td>
+                        </tr>
+                        <tr>
+                            <td>Cartão Vermelho</td>
+                            <td class="negativo">-90 XP</td>
+                        </tr>
+                        <tr>
+                            <td>Gol Contra (Normal)</td>
+                            <td class="negativo">-120 XP</td>
+                        </tr>
+                        <tr>
+                            <td>Gol Contra (Decisão)</td>
+                            <td class="negativo">-200 XP</td>
+                        </tr>
+                    </table>
+
+                    <div class="sumula-box">
+                        <p class="titulo-sumula">REGISTROS NA SUA SÚMULA:</p>
+                        <div id="lista-punicoes-atleta"></div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <footer class="rodape-moderno">
+            <p>SOCIEDADE ESPORTIVA PALMEIRAS • SISTEMA INTERNO DE METAS 2026</p>
+        </footer>
+    </div>
+
+    <!-- MODAL DE ANÁLISE -->
+    <div id="modal-analise" class="modal-fundo oculto">
+        <div class="card-conteudo modal-box">
+            <div id="estado-carregando">
+                <div class="loader"></div>
+                <h3>ANALISANDO DESEMPENHO...</h3>
+                <p>A comissão técnica está conferindo os dados da partida.</p>
+            </div>
+
+            <div id="estado-validado" class="oculto">
+                <h3 class="verde-neon">VALIDADO COM SUCESSO!</h3>
+                <p>Sua meta foi confirmada pelos analistas.</p>
+                <p class="xp-ganho" id="badge-xp-ganho">+50 XP</p>
+                <button id="btn-fechar-modal" class="botao-brilhante">CONTINUAR</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
